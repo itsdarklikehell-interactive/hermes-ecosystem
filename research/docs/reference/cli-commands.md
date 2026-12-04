@@ -2776,21 +2776,13 @@ Subcommand
 
 Description
 
-_(none)_ or `picker`
+_(none)_
 
-Interactive catalog picker — browse Nous-approved MCPs and install/enable/disable.
-
-`catalog`
-
-List Nous-approved MCPs (plain text, scriptable).
-
-`install <name>`
-
-Install a catalog entry (e.g. `hermes mcp install deepwiki`).
+List configured MCP servers, then the subcommands.
 
 `add <name> [--url URL] [--command CMD] [--auth oauth|header] [--args ...]`
 
-Add a custom MCP server with automatic tool discovery. `--args` passes the remaining argv to the stdio command, so put it last.
+Add an MCP server with automatic tool discovery. `--args` passes the remaining argv to the stdio command, so put it last.
 
 `remove <name>` (alias: `rm`)
 
@@ -2811,6 +2803,14 @@ Toggle tool selection for a server.
 `login <name>`
 
 Force re-authentication for an OAuth-based MCP server.
+
+`reauth <name>` or `reauth --all`
+
+Re-authenticate one OAuth server, or every OAuth server in turn.
+
+`install`, `catalog`, `picker`
+
+Removed with the MCP catalog. They print the `hermes mcp add` command to use instead; `install` exits 1.
 
 See [MCP Config Reference](/docs/reference/mcp-config-reference), [Use MCP with Hermes](/docs/guides/use-mcp-with-hermes), and [MCP Server Mode](/docs/user-guide/features/mcp#running-hermes-as-an-mcp-server).
 

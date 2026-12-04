@@ -724,7 +724,7 @@ Cycle tool progress display, or set it with a mode word. **Off by default on mes
 
 `/yolo`
 
-Toggle YOLO mode — skip all dangerous command approval prompts.
+Toggle YOLO mode — skip all dangerous command approval prompts. Turning it on takes a gateway admin in a DM or per-user session; it is refused in shared chats and threads.
 
 `/approve [session|always]`
 
