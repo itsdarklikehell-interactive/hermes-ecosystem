@@ -543,15 +543,15 @@ Module now
 
 `tools.mcp_tool`
 
-`tools.mcp.client`
+`tools.mcp.connection`
 
 `tools.mcp_tool_common`
 
-`tools.mcp.state`
+`tools.mcp.models`
 
 `tools.mcp_tool_config`
 
-`tools.mcp.config`
+`tools.mcp.transport`
 
 `tools.mcp_tool_handlers`
 
@@ -563,7 +563,7 @@ Module now
 
 `tools.mcp_tool_scope`
 
-`tools.mcp.state`
+`tools.mcp.models`
 
 `tools.path_security`
 
