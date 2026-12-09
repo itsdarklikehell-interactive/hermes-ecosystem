@@ -1,12 +1,14 @@
-# Execution on This Computer
+# Execution on This ComputerCopy Anchor Link
 
 **Source:** https://hermes-agent.nousresearch.com/docs/user-guide/features/execution-on-this-computer
+
+FeaturesMedia & Web
 
 When the Hermes Desktop app is connected to an agent on **another machine** (a remote gateway, an SSH connection or Hermes Cloud; see [Desktop connections](/docs/user-guide/multi-connection-desktop)), that agent's tools normally act on the machine it runs on. With **Execution on this computer** turned on, the agent can also act on the computer you are chatting from: run commands, read, write, edit and search files, all in the same chat.
 
 The agent keeps its own machine as the default. It acts on your computer only when you ask about or want something done there, or when the task needs your local machine.
 
-## Turning it on
+## [Turning it on](#turning-it-on)Copy Anchor Link
 
 In the Desktop app open **Settings → Your computer** and set **Execution on this computer**:
 
@@ -32,7 +34,7 @@ Changing the setting takes effect at the agent's next turn. Turning it on, or ch
 
 Turning it **Off** in a chat that already used your computer keeps the agent's tools and prompt as they were (no fresh cache): a `device="user"` call is refused at once, nothing reaches your computer, and the agent is told you turned the setting off and where to turn it back on. Turning it on again restores that chat's access, with no earlier "Allow for this chat" kept. A chat started while the setting is Off never gets the `device` parameter.
 
-## What the agent sees
+## [What the agent sees](#what-the-agent-sees)Copy Anchor Link
 
 The agent's `terminal`, `read_file`, `write_file`, `patch` and `search_files` tools gain an optional `device` parameter:
 
@@ -45,7 +47,7 @@ Background commands work too: `terminal(background=true, device="user")` starts 
 
 Turning the setting **Off** stops new access and any command still running in the foreground. It is not a kill switch: a background command you already approved keeps running on your computer, the way a server started with `nohup` would, and the agent can no longer poll or stop it. Stop it yourself (or ask the agent to before turning the setting off) if it should not outlive your approval.
 
-## The shell on your computer
+## [The shell on your computer](#the-shell-on-your-computer)Copy Anchor Link
 
 Commands run with a POSIX shell, so the agent's file tools work the same everywhere:
 
@@ -54,14 +56,14 @@ Commands run with a POSIX shell, so the agent's file tools work the same everywh
 
 Commands run as you, with your environment, in your home folder by default. Each command's output is capped (the latest part is kept) and its timeout is enforced by the app, which kills the whole process tree on a timeout or when the agent's turn is interrupted.
 
-## Security
+## [Security](#security)Copy Anchor Link
 
 -   The Desktop app is the authority. Every action carries a grant the app itself issued for this chat and this setting; the app refuses anything else, and turning the setting **Off** revokes them at once. **Allow once** covers one tool call and lapses after 2 minutes at most; **Allow for this chat** lasts the working day. The agent you connected is the one you are trusting: the grant protects the Off setting, other connections and other chats, not one command from the next within a call.
 -   Requests go only to the app window that turned the setting on: another viewer of the same chat (the web dashboard, a second window) never receives them and cannot answer them.
 -   If the Desktop app is closed or disconnected, the agent's calls with `device="user"` fail with a clear "not connected" error; nothing falls back to running on the agent's machine.
 -   Hermes's dangerous-command approvals are judged on the command text before it is sent, exactly as for the agent's own machine.
 
-## Computer use on your computer
+## [Computer use on your computer](#computer-use-on-your-computer)Copy Anchor Link
 
 When the Desktop app finds [cua-driver](/docs/user-guide/features/computer-use) on your computer, `computer_use` gains the same `device` parameter: `computer_use(action="capture", device="user")` takes a screenshot of your screen, and clicks, typing and scrolling land there. Each `computer_use` call is one action under your setting (one card with **Ask every time**).
 
@@ -70,6 +72,22 @@ When the Desktop app finds [cua-driver](/docs/user-guide/features/computer-use) 
 -   When the agent's own machine has no computer-use driver (a cloud machine, say), `computer_use` is still offered, for `device="user"` only.
 -   Tested on Linux (X11). The same commands run on macOS and Windows where cua-driver supports them.
 
-## For developers
+## [For developers](#for-developers)Copy Anchor Link
 
 The wire contract is `client.capabilities {device}` (`UserDeviceDescriptor`), answered with `device_bridge: true`, and the server→client requests `device.authorize`, `device.exec`, `device.cancel` and `device.release` (`tui_gateway/contracts/`). The gateway keeps one sticky device per session (`gateway/user_device_bridge.py`); the tool side is `tools/user_device/` and the `device` terminal backend (`terminal_backends/device.py`), which runs each command as one `device.exec`. A connection to a backend with no session authority (a standalone `hermes dashboard`) runs its agent on the legacy sidecar; it uses the same routes and tools, with the requests sent through the sidecar's own server-request registry (`tui_gateway/user_device_sidecar.py`).
+
+[Edit this page on GitHub](https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/content/en/user-guide/features/execution-on-this-computer.md)
+
+[
+
+Computer Use
+
+Previous Page
+
+](/docs/user-guide/features/computer-use)[
+
+Agent Screen
+
+Next Page
+
+](/docs/user-guide/features/bot-screen)
