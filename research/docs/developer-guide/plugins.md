@@ -736,7 +736,7 @@ Copy Text
 hermes plugins doctor . --ci
 ```
 
-Doctor uses a temporary `HERMES_HOME`, restores plugin registration state after the check, and blocks direct Python socket connections to catch accidental network access while registration runs. This is not a sandbox: plugin code still executes in-process with the current user's permissions and can spawn subprocesses, so only run Doctor on code you trust enough to import.
+Doctor uses a temporary `HERMES_HOME`, restores plugin registration state after the check, and blocks direct Python socket connections to catch accidental network access while registration runs. This is not a sandbox: plugin code still executes in-process with the current user's permissions and can spawn subprocesses, so only run Doctor on code you trust enough to import. Under `plugins.isolation: host` Doctor runs no third-party plugin code (bundled plugins are still checked) and reports that the check needs `in_process`; run it from a separate development profile that uses `in_process` rather than changing the current profile's setting.
 
 ## [Step 2: Write the manifest](#step-2-write-the-manifest)Copy Anchor Link
 
@@ -783,7 +783,9 @@ capabilities:          # privileged host surfaces you request (consent flow)
 
 ### [Declaring capabilities](#declaring-capabilities)Copy Anchor Link
 
-If your plugin needs a privileged host surface — overriding a built-in tool, picking the model for `ctx.llm` calls, etc. — declare it in `capabilities:`. At install/enable time the user sees the list and consents once; if a later version adds a capability, the update flow asks again for just the addition. Undeclared or unconsented capabilities are simply off (fail closed), so **probe before using them and degrade gracefully**:
+If your plugin needs a privileged host surface — overriding a built-in tool, picking the model for `ctx.llm` calls, etc. — declare it in `capabilities:`. At install/enable time the user sees the list and consents once. Desktop lists the known capabilities with their registry risk descriptions in the Install confirmation. Install grants every listed capability. Cancel installs nothing. The backend binds that review to the exact source commit and declaration hash before publication, and records consent through the same writer as the CLI before activation. Unknown capability ids are ignored with a warning, just as on the CLI.
+
+The CLI keeps its default-No interactive prompt and grants nothing new in a non-interactive session. Catalog verification, enabling and dependency consent do not grant capabilities. If a later version adds a capability, the existing update flow asks again for just the addition. Undeclared or unconsented capabilities are simply off (fail closed), so **probe before using them and degrade gracefully**:
 
 Copy Text
 
