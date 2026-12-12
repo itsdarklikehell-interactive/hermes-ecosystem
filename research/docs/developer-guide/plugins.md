@@ -2366,7 +2366,7 @@ Fired by
 
 `pre_approval_request` / `post_approval_response`
 
-`approval/context.py` `_fire_approval_hook`, called from `approval/gate.py`, `approval/prompt.py`, `approval/gateway_wait.py`, `approval/smart.py` and `tools/file_tools_write_guards.py`
+`approval/context.py` `_fire_approval_hook`, called from `approval/gate.py`, `approval/prompt.py`, `approval/gateway_wait.py`, `approval/smart.py` and `tools/builtin/files/guards.py`
 
 `on_human_input_request` / `on_human_input_resolved`
 
