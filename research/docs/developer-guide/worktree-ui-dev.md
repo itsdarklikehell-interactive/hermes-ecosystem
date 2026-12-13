@@ -215,8 +215,8 @@ Previous Page
 
 ](/docs/developer-guide/contributing)[
 
-Architecture
+Desktop Rig: Before/After Screenshots and Live Tests
 
 Next Page
 
-](/docs/developer-guide/architecture)
+](/docs/developer-guide/desktop-rig)

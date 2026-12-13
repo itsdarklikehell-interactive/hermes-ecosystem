@@ -318,11 +318,11 @@ This chain means tool registration happens at import time, before any agent inst
 
 [
 
-TUI & Desktop from Worktrees
+Desktop Rig: Before/After Screenshots and Live Tests
 
 Previous Page
 
-](/docs/developer-guide/worktree-ui-dev)[
+](/docs/developer-guide/desktop-rig)[
 
 Codebase Ownership Map
 
